@@ -1,0 +1,125 @@
+/* Egypt & China bridge terms, added to the dictionary */
+TERMS.push(
+  { id: "aiji", section: "culture", category: "egypt", img: "pyramids",
+    zh: "埃及", pinyin: "Āijí", en: "Egypt", ar: "مصر",
+    desc: { en: "A country in North Africa on the Nile, home to one of the world's oldest civilizations.",
+            zh: "位于非洲东北部尼罗河畔的国家，拥有世界上最古老的文明之一。",
+            ar: "بلد في شمال شرق أفريقيا على ضفاف النيل، وموطن لواحدة من أقدم حضارات العالم." },
+    related: ["jinzita", "niluohe", "kailuo"] },
+  { id: "jinzita", section: "culture", category: "egypt", img: "giza",
+    zh: "金字塔", pinyin: "Jīnzìtǎ", en: "Pyramid", ar: "الهرم",
+    desc: { en: "Giant stone tombs built for the pharaohs. The word means \"tower shaped like the character 金\".",
+            zh: "为法老建造的巨大石墓。因外形像汉字“金”而得名。",
+            ar: "مقابر حجرية ضخمة بُنيت للفراعنة. والاسم الصيني يعني «برج على شكل الحرف 金»." },
+    related: ["falao", "shishen", "aiji"] },
+  { id: "niluohe", section: "culture", category: "egypt", img: "nile",
+    zh: "尼罗河", pinyin: "Níluó Hé", en: "Nile River", ar: "نهر النيل",
+    desc: { en: "The longest river in Africa, the lifeline of Egypt for thousands of years.",
+            zh: "非洲最长的河流，几千年来一直是埃及的生命线。",
+            ar: "أطول أنهار أفريقيا، وشريان الحياة في مصر منذ آلاف السنين." },
+    related: ["aiji", "kailuo"] },
+  { id: "kailuo", section: "culture", category: "egypt", img: "cairo",
+    zh: "开罗", pinyin: "Kāiluó", en: "Cairo", ar: "القاهرة",
+    desc: { en: "The capital of Egypt and the largest city in the Arab world.",
+            zh: "埃及首都，阿拉伯世界最大的城市。",
+            ar: "عاصمة مصر وأكبر مدينة في العالم العربي." },
+    related: ["beijing", "niluohe"] },
+  { id: "falao", section: "culture", category: "egypt", img: "tut",
+    zh: "法老", pinyin: "Fǎlǎo", en: "Pharaoh", ar: "فرعون",
+    desc: { en: "The title of the kings of ancient Egypt, such as Tutankhamun and Ramses II.",
+            zh: "古埃及国王的称号，例如图坦卡蒙和拉美西斯二世。",
+            ar: "لقب ملوك مصر القديمة، مثل توت عنخ آمون ورمسيس الثاني." },
+    related: ["jinzita", "xiangxing"] },
+  { id: "xiangxing", section: "culture", category: "egypt", img: "hieroglyphs",
+    zh: "象形文字", pinyin: "Xiàngxíng wénzì", en: "Hieroglyphs", ar: "الهيروغليفية",
+    desc: { en: "Picture-based writing. Ancient Egyptian hieroglyphs and early Chinese characters both began as pictures.",
+            zh: "以图画为基础的文字。古埃及象形文字和早期汉字都起源于图画。",
+            ar: "كتابة تعتمد على الصور. بدأت الهيروغليفية المصرية والحروف الصينية القديمة كلاهما برسومات." },
+    related: ["shufa", "falao"] },
+  { id: "shishen", section: "culture", category: "egypt", img: "sphinx",
+    zh: "狮身人面像", pinyin: "Shīshēn rénmiàn xiàng", en: "The Sphinx", ar: "أبو الهول",
+    desc: { en: "A huge statue with a lion's body and a human head, guarding the pyramids of Giza.",
+            zh: "狮子身体、人类头部的巨大雕像，守护着吉萨金字塔。",
+            ar: "تمثال ضخم بجسم أسد ورأس إنسان، يحرس أهرامات الجيزة." },
+    related: ["jinzita", "falao"] },
+  { id: "beijing", section: "culture", category: "bridge", img: "beijing",
+    zh: "北京", pinyin: "Běijīng", en: "Beijing", ar: "بكين",
+    desc: { en: "The capital of China, home to the Forbidden City and the Temple of Heaven.",
+            zh: "中国首都，有故宫和天坛。",
+            ar: "عاصمة الصين، وفيها المدينة المحرمة ومعبد السماء." },
+    related: ["kailuo", "changcheng"] },
+  { id: "youyi", section: "culture", category: "bridge", img: "bridge",
+    zh: "友谊", pinyin: "Yǒuyì", en: "Friendship", ar: "الصداقة",
+    desc: { en: "In 1956 Egypt became the first Arab and African country to establish diplomatic relations with the People's Republic of China.",
+            zh: "1956年，埃及成为第一个与中华人民共和国建交的阿拉伯和非洲国家。",
+            ar: "في عام 1956 أصبحت مصر أول دولة عربية وأفريقية تقيم علاقات دبلوماسية مع جمهورية الصين الشعبية." },
+    related: ["hezuo", "sichouzhilu"] }
+);
+CATEGORIES.culture.push("egypt", "bridge");
+
+/* Useful phrases */
+const PHRASES = [
+  { g: "greet", zh: "你好", py: "Nǐ hǎo", en: "Hello", ar: "مرحبًا" },
+  { g: "greet", zh: "谢谢", py: "Xièxie", en: "Thank you", ar: "شكرًا" },
+  { g: "greet", zh: "不客气", py: "Bú kèqi", en: "You're welcome", ar: "العفو" },
+  { g: "greet", zh: "对不起", py: "Duìbuqǐ", en: "Sorry", ar: "آسف" },
+  { g: "greet", zh: "再见", py: "Zàijiàn", en: "Goodbye", ar: "مع السلامة" },
+  { g: "greet", zh: "很高兴认识你", py: "Hěn gāoxìng rènshi nǐ", en: "Nice to meet you", ar: "سعيد بمعرفتك" },
+  { g: "greet", zh: "我是埃及人", py: "Wǒ shì Āijí rén", en: "I am Egyptian", ar: "أنا مصري" },
+  { g: "greet", zh: "欢迎来到埃及", py: "Huānyíng lái dào Āijí", en: "Welcome to Egypt", ar: "أهلًا بك في مصر" },
+  { g: "travel", zh: "多少钱？", py: "Duōshao qián?", en: "How much is it?", ar: "بكم هذا؟" },
+  { g: "travel", zh: "洗手间在哪里？", py: "Xǐshǒujiān zài nǎlǐ?", en: "Where is the restroom?", ar: "أين الحمّام؟" },
+  { g: "travel", zh: "我不会说中文", py: "Wǒ bú huì shuō Zhōngwén", en: "I don't speak Chinese", ar: "لا أتكلم الصينية" },
+  { g: "travel", zh: "请说慢一点", py: "Qǐng shuō màn yìdiǎn", en: "Please speak more slowly", ar: "تكلّم ببطء من فضلك" },
+  { g: "travel", zh: "我想预订一个房间", py: "Wǒ xiǎng yùdìng yí gè fángjiān", en: "I'd like to book a room", ar: "أريد حجز غرفة" },
+  { g: "work", zh: "这是我的名片", py: "Zhè shì wǒ de míngpiàn", en: "This is my business card", ar: "هذه بطاقة عملي" },
+  { g: "work", zh: "我们可以合作吗？", py: "Wǒmen kěyǐ hézuò ma?", en: "Can we work together?", ar: "هل يمكننا التعاون؟" },
+  { g: "work", zh: "请发邮件给我", py: "Qǐng fā yóujiàn gěi wǒ", en: "Please send me an email", ar: "أرسل لي بريدًا إلكترونيًا من فضلك" },
+  { g: "work", zh: "会议几点开始？", py: "Huìyì jǐ diǎn kāishǐ?", en: "What time does the meeting start?", ar: "متى يبدأ الاجتماع؟" },
+  { g: "work", zh: "合作愉快！", py: "Hézuò yúkuài!", en: "Here's to a good partnership!", ar: "تعاونًا موفقًا!" }
+];
+
+/* Cultural calendar (Islamic dates depend on the moon sighting and may shift by a day) */
+const EVENTS = [
+  { d: "2027-01-01", c: "both", en: "New Year's Day", zh: "元旦", ar: "رأس السنة الميلادية" },
+  { d: "2027-01-07", c: "eg", en: "Coptic Christmas", zh: "科普特圣诞节", ar: "عيد الميلاد المجيد" },
+  { d: "2027-02-06", c: "cn", en: "Spring Festival (Chinese New Year)", zh: "春节", ar: "عيد الربيع (رأس السنة الصينية)", term: "chunjie" },
+  { d: "2027-02-08", c: "eg", en: "Start of Ramadan (approx.)", zh: "斋月开始（约）", ar: "بداية شهر رمضان (تقريبًا)", approx: 1 },
+  { d: "2027-02-20", c: "cn", en: "Lantern Festival", zh: "元宵节", ar: "عيد الفوانيس", term: "yuanxiaojie" },
+  { d: "2027-03-10", c: "eg", en: "Eid al-Fitr (approx.)", zh: "开斋节（约）", ar: "عيد الفطر (تقريبًا)", approx: 1 },
+  { d: "2027-04-05", c: "cn", en: "Qingming Festival", zh: "清明节", ar: "عيد تشينغ مينغ" },
+  { d: "2027-05-03", c: "eg", en: "Sham El-Nessim", zh: "闻风节", ar: "شم النسيم" },
+  { d: "2027-05-16", c: "eg", en: "Eid al-Adha (approx.)", zh: "宰牲节（约）", ar: "عيد الأضحى (تقريبًا)", approx: 1 },
+  { d: "2027-05-30", c: "both", en: "Anniversary of China–Egypt relations (1956)", zh: "中埃建交纪念日（1956年）", ar: "ذكرى العلاقات المصرية الصينية (1956)", term: "youyi" },
+  { d: "2027-06-09", c: "cn", en: "Dragon Boat Festival", zh: "端午节", ar: "عيد قوارب التنين", term: "duanwujie" },
+  { d: "2027-07-23", c: "eg", en: "Revolution Day", zh: "革命日", ar: "عيد ثورة 23 يوليو" },
+  { d: "2027-09-15", c: "cn", en: "Mid-Autumn Festival", zh: "中秋节", ar: "عيد منتصف الخريف", term: "zhongqiujie" },
+  { d: "2027-10-01", c: "cn", en: "National Day of China", zh: "国庆节", ar: "العيد الوطني الصيني" },
+  { d: "2027-10-06", c: "eg", en: "Armed Forces Day", zh: "建军节（埃及）", ar: "عيد القوات المسلحة" }
+];
+
+/* Two civilizations, side by side */
+const TIMELINE = [
+  { y: "c. 3100 BC", c: "eg", en: "Upper and Lower Egypt are united under the first pharaohs.", zh: "上下埃及统一，第一位法老开始统治。", ar: "توحيد مصر العليا والسفلى تحت حكم أول الفراعنة." },
+  { y: "c. 3000 BC", c: "eg", en: "Egyptians make writing material from papyrus reeds.", zh: "埃及人用纸莎草制作书写材料。", ar: "المصريون يصنعون مادة الكتابة من نبات البردي." },
+  { y: "c. 2560 BC", c: "eg", en: "The Great Pyramid of Giza is completed.", zh: "吉萨大金字塔建成。", ar: "اكتمال الهرم الأكبر بالجيزة." },
+  { y: "c. 1600 BC", c: "cn", en: "The Shang dynasty begins; oracle-bone script follows, the ancestor of Chinese characters.", zh: "商朝建立，随后出现甲骨文，汉字的祖先。", ar: "بداية أسرة شانغ، ثم ظهرت نقوش العظام، أصل الحروف الصينية." },
+  { y: "c. 1330 BC", c: "eg", en: "Tutankhamun reigns as pharaoh.", zh: "图坦卡蒙在位。", ar: "حكم الفرعون توت عنخ آمون." },
+  { y: "221 BC", c: "cn", en: "Qin Shi Huang unites China; early walls are joined into the Great Wall.", zh: "秦始皇统一中国，早期城墙连接成长城。", ar: "تشين شي هوانغ يوحّد الصين، وتُوصل الأسوار القديمة لتصبح سور الصين العظيم." },
+  { y: "196 BC", c: "eg", en: "The Rosetta Stone is carved, later the key to reading hieroglyphs.", zh: "罗塞塔石碑刻成，后来成为解读象形文字的钥匙。", ar: "نقش حجر رشيد، الذي أصبح لاحقًا مفتاح قراءة الهيروغليفية." },
+  { y: "c. 130 BC", c: "both", en: "Han envoys open the Silk Road, linking China with the West; Egyptian ports join the sea routes.", zh: "汉朝使者开辟丝绸之路，连接中国与西方；埃及港口加入海上贸易。", ar: "مبعوثو أسرة هان يفتحون طريق الحرير بين الصين والغرب، وتنضم موانئ مصر إلى طرق البحر.", term: "sichouzhilu" },
+  { y: "AD 105", c: "cn", en: "Cai Lun improves papermaking in China.", zh: "蔡伦改进造纸术。", ar: "تساي لون يطوّر صناعة الورق في الصين." },
+  { y: "1822", c: "eg", en: "Champollion deciphers hieroglyphs.", zh: "商博良破译象形文字。", ar: "شامبليون يفك رموز الهيروغليفية." },
+  { y: "1956", c: "both", en: "Egypt becomes the first Arab and African country to recognize the People's Republic of China.", zh: "埃及成为第一个承认中华人民共和国的阿拉伯和非洲国家。", ar: "مصر أول دولة عربية وأفريقية تعترف بجمهورية الصين الشعبية.", term: "youyi" }
+];
+
+const FAQ = [
+  { q: { en: "Is the atlas free?", zh: "这个网站免费吗？", ar: "هل الموقع مجاني؟" },
+    a: { en: "Yes. Everything here is free to use, with no sign-up.", zh: "是的，所有内容免费使用，无需注册。", ar: "نعم، كل شيء هنا مجاني ولا يحتاج إلى تسجيل." } },
+  { q: { en: "How do I hear the pronunciation?", zh: "怎么听发音？", ar: "كيف أسمع النطق؟" },
+    a: { en: "Press the speaker button next to any Chinese word. It uses your device's Chinese voice.", zh: "点击中文词旁边的喇叭按钮，会使用设备的中文语音。", ar: "اضغط زر السماعة بجوار أي كلمة صينية، وسيستخدم صوت الجهاز الصيني." } },
+  { q: { en: "Can I search in Arabic?", zh: "可以用阿拉伯语搜索吗？", ar: "هل يمكنني البحث بالعربية؟" },
+    a: { en: "Yes. Search works in Arabic, English, Chinese characters and pinyin, with or without tones.", zh: "可以。支持阿拉伯语、英语、汉字和拼音（带不带声调都行）。", ar: "نعم، البحث يعمل بالعربية والإنجليزية والحروف الصينية والبينيين، بالنبرات أو بدونها." } },
+  { q: { en: "Where do the photos come from?", zh: "图片来自哪里？", ar: "من أين الصور؟" },
+    a: { en: "They are real photos shared under free licenses. Every photographer is listed on the Resources page.", zh: "都是自由许可的真实照片，摄影师名单见“资源”页面。", ar: "صور حقيقية بتراخيص حرة، وأسماء كل المصورين في صفحة المصادر." } }
+];

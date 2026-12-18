@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sino-Egyptian Cultural Atlas · 中埃文化之桥</title>
+  <meta name="description" content="Explore the richness of Chinese and Egyptian cultures, language and heritage, in Arabic, Chinese and English.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:wght@400;500;600&family=Noto+Serif+SC:wght@500;700&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/giza.jpg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#home" class="brand" aria-label="Sino-Egyptian Cultural Atlas">
+      <svg class="logo" viewBox="0 0 64 60" aria-hidden="true">
+        <path class="petal" d="M32 4c6 7 7 15 0 24C25 19 26 11 32 4z"/>
+        <path class="petal" d="M14 12c9 1 15 7 17 17-10-1-16-7-17-17z"/>
+        <path class="petal" d="M50 12c-1 10-7 16-17 17 2-10 8-16 17-17z"/>
+        <path class="petal" d="M4 24c9-2 17 2 24 8-9 3-17 0-24-8z"/>
+        <path class="petal" d="M60 24c-7 8-15 11-24 8 7-6 15-10 24-8z"/>
+        <path d="M14 36 Q32 30 50 36 L48 39 Q32 34 16 39Z"/>
+        <rect x="16" y="40" width="32" height="3"/>
+        <rect x="19" y="38" width="4" height="21"/><rect x="41" y="38" width="4" height="21"/>
+        <rect x="29" y="43" width="6" height="6"/>
+        <rect x="14" y="57" width="12" height="2.5"/><rect x="38" y="57" width="12" height="2.5"/>
+      </svg>
+      <span class="brand-text"><b>Sino-Egyptian<br>Cultural Atlas</b><small>中埃文化之桥</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#home" data-t="nav_home">Home</a>
+      <a href="#culture" data-t="nav_culture">Culture</a>
+      <a href="#dictionary" data-t="nav_dictionary">Dictionary</a>
+      <a href="#business" data-t="nav_business">Work &amp; Business</a>
+      <a href="#about" data-t="nav_about">About</a>
+    </nav>
+    <div class="tools">
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="ar">العربية</button>
+        <button type="button" data-lang="zh">中文</button>
+        <button type="button" data-lang="en">English</button>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="Dark mode">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+      </button>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="footer">
+    <div class="foot-brand">
+      <svg class="logo" viewBox="0 0 64 60" aria-hidden="true"><use href="#none"/></svg>
+      <span><b>Sino-Egyptian Cultural Atlas</b><small>中埃文化之桥</small></span>
+    </div>
+    <nav class="foot-links">
+      <a href="#about" data-t="contact">Contact</a><span>|</span>
+      <a href="#faq" data-t="faq">FAQ</a><span>|</span>
+      <a href="#credits" data-t="resources">Resources</a>
+    </nav>
+    <div class="foot-icons">
+      <a href="#phrases" aria-label="Useful phrases"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" class="fill"/></svg></a>
+      <a href="#translator" aria-label="Translator"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></a>
+      <a href="#calendar" aria-label="Cultural calendar"><svg viewBox="0 0 24 24"><path d="M9 4.5c-4 0-7 2.6-7 5.8 0 1.8 1 3.4 2.5 4.4L4 17l2.8-1.4c.7.2 1.4.3 2.2.3"/><path d="M15.5 9.5c3.6 0 6.5 2.3 6.5 5.2 0 1.6-.9 3-2.3 4l.5 2-2.5-1.3c-.7.2-1.4.3-2.2.3-3.6 0-6.5-2.3-6.5-5.1s2.9-5.1 6.5-5.1z"/></svg></a>
+    </div>
+    <svg class="foot-art" viewBox="0 0 220 70" aria-hidden="true">
+      <path d="M10 68 L55 18 L100 68Z"/><path d="M80 68 L110 36 L140 68Z" opacity=".8"/>
+      <path d="M150 30 Q178 20 206 30 L203 33 Q178 26 153 33Z"/><rect x="158" y="33" width="40" height="10"/>
+      <path d="M154 45 Q178 37 202 45 L200 48 Q178 42 156 48Z"/><rect x="160" y="48" width="36" height="20"/>
+      <rect x="176" y="16" width="4" height="6"/>
+    </svg>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/terms.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/credits.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
