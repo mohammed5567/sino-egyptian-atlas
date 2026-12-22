@@ -34,6 +34,10 @@ const arrow = `<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="
 const speakIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" class="fill"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>`;
 const searchIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>`;
 
+/* Other scripts (learn.js, games.js, extras.js) add pages and hook into every render. */
+const Hooks = { leave: [], mount: [] };
+const NAV_OF = { term: "dictionary", civilizations: "culture", calendar: "culture", phrases: "dictionary", translator: "dictionary", faq: "about", credits: "about" };
+
 function toast(msg) {
   toastEl.textContent = msg;
   toastEl.classList.add("show");
@@ -45,10 +49,12 @@ function speak(text) {
   if (!("speechSynthesis" in window)) return toast(t("noVoice"));
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = "zh-CN"; u.rate = 0.8;
+  u.lang = "zh-CN"; u.rate = Prefs.get("rate");
   const v = speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith("zh"));
   if (v) u.voice = v;
+  else if (speechSynthesis.getVoices().length && !speak.warned) { speak.warned = true; setTimeout(() => toast(t("noVoice")), 400); }
   speechSynthesis.speak(u);
+  Progress.bump("listens");
 }
 
 /* ---------- shared pieces ---------- */
@@ -81,7 +87,7 @@ function matches(x, q) {
 function termRow(x, i = 0) {
   return `<a href="#term-${x.id}" class="row" style="--i:${i}">
     ${photo(imgOf(x), "thumb", x.zh.charAt(0))}
-    <span class="row-main"><b lang="zh-CN">${x.zh}</b><small>${x.pinyin} – ${x.en}</small></span>
+    <span class="row-main"><b lang="zh-CN">${x.zh}</b><small>${PY.html(x.pinyin)} – ${x.en}</small></span>
     <span class="row-ar" lang="ar" dir="rtl">${x.ar}</span>
     <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
   </a>`;
@@ -90,7 +96,7 @@ function termRow(x, i = 0) {
 function termCard(x, i = 0) {
   return `<a href="#term-${x.id}" class="tcard" style="--i:${i}">
     ${photo(imgOf(x), "", x.zh.charAt(0))}
-    <span class="tc-body"><b lang="zh-CN">${x.zh}</b><span>${tName(x) === x.zh ? x.en : tName(x)}</span><small>${x.pinyin} · ${catLabel(x.category)}</small></span>
+    <span class="tc-body"><b lang="zh-CN">${x.zh}</b><span>${tName(x) === x.zh ? x.en : tName(x)}</span><small>${PY.html(x.pinyin)} · ${catLabel(x.category)}</small></span>
   </a>`;
 }
 
@@ -155,6 +161,8 @@ function viewHome() {
       ${tone === "sage" ? `<svg class="mini-pyr" viewBox="0 0 80 40" aria-hidden="true"><path d="M0 40 L26 8 L52 40Z"/><path d="M36 40 L56 18 L76 40Z" opacity=".7"/></svg>` : ""}
     </a>`).join("")}
   </section>
+
+  ${homeToday()}
 
   <section class="lower wrap">
     <div class="popular">
@@ -232,20 +240,23 @@ function viewTerm(id) {
       <div class="term-head">
         <div class="zh-row"><h1 lang="zh-CN">${x.zh}</h1>
           <button type="button" class="speak" data-say="${esc(x.zh)}" aria-label="${t("listen")}">${speakIcon}</button></div>
-        <p class="py">${x.pinyin}</p>
+        <p class="py">${PY.html(x.pinyin)}</p>
         <p class="tr-en">${state.lang === "ar" ? x.ar : x.en}</p>
         <p class="tr-alt" ${state.lang === "ar" ? "" : 'lang="ar" dir="rtl"'}>${state.lang === "ar" ? x.en : x.ar}</p>
         <span class="tag">${catLabel(x.category)}</span>
+        ${termTools(x)}
       </div>
     </div>
     <dl class="facts">
       <div><dt>${t("description")}</dt><dd>${L(x.desc)}</dd></div>
+      ${termFacts(x)}
       ${x.example ? `<div><dt>${t("example")}</dt><dd>
         <span class="ex-zh" lang="zh-CN">${x.example.zh}</span>
         <button type="button" class="speak sm" data-say="${esc(x.example.zh)}" aria-label="${t("listen")}">${speakIcon}</button>
-        <span class="ex-py">${x.example.pinyin}</span><span class="ex-tr">${state.lang === "ar" ? x.example.ar : x.example.en}</span></dd></div>` : ""}
+        <span class="ex-py">${PY.html(x.example.pinyin)}</span><span class="ex-tr">${state.lang === "ar" ? x.example.ar : x.example.en}</span></dd></div>` : ""}
       ${rel.length ? `<div><dt>${t("related")}</dt><dd class="pills">${rel.map(r => `<a href="#term-${r.id}" lang="zh-CN">${r.zh}<small>${tName(r) === r.zh ? r.en : tName(r)}</small></a>`).join("")}</dd></div>` : ""}
     </dl>
+    ${termNav(x)}
   </section>`;
 }
 
@@ -294,7 +305,7 @@ function viewCalendar() {
 function phraseCard(p, i = 0) {
   return `<div class="phrase" style="--i:${i}">
     <div class="p-zh"><b lang="zh-CN">${p.zh}</b><button type="button" class="speak sm" data-say="${esc(p.zh)}" aria-label="${t("listen")}">${speakIcon}</button></div>
-    <span class="p-py">${p.py}</span>
+    <span class="p-py">${PY.html(p.py)}</span>
     <span class="p-en">${p.en}</span>
     <span class="p-ar" lang="ar" dir="rtl">${p.ar}</span>
   </div>`;
@@ -318,7 +329,7 @@ function trResults() {
   const p = PHRASES.filter(x => matches(x, q));
   if (!w.length && !p.length) return `<p class="empty">${t("noResults")}</p>`;
   return `${w.length ? `<h3>${t("words")}</h3><div class="tr-words">${w.map(x => `<a href="#term-${x.id}" class="tr-card">
-      <b lang="zh-CN">${x.zh}</b><span class="py">${x.pinyin}</span><span>${x.en}</span><span lang="ar" dir="rtl">${x.ar}</span></a>`).join("")}</div>` : ""}
+      <b lang="zh-CN">${x.zh}</b><span class="py">${PY.html(x.pinyin)}</span><span>${x.en}</span><span lang="ar" dir="rtl">${x.ar}</span></a>`).join("")}</div>` : ""}
     ${p.length ? `<h3>${t("sentences")}</h3><div class="phrases">${p.map(phraseCard).join("")}</div>` : ""}`;
 }
 
@@ -384,16 +395,18 @@ function applyChrome() {
 }
 
 function render() {
+  Hooks.leave.forEach(f => f());
   const route = location.hash.slice(1) || "home";
   const base = route.startsWith("term-") ? "term" : (routes[route] ? route : "home");
   app.innerHTML = base === "term" ? viewTerm(route.slice(5)) : routes[base]();
   document.body.dataset.route = base;
-  const navKey = { term: "dictionary", civilizations: "culture", calendar: "culture", phrases: "dictionary", translator: "dictionary", faq: "about", credits: "about" }[base] || base;
+  const navKey = NAV_OF[base] || base;
   document.querySelectorAll(".nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + navKey));
   document.body.classList.remove("menu-open");
   document.getElementById("menuBtn").setAttribute("aria-expanded", "false");
   applyChrome();
   window.scrollTo(0, 0);
+  Hooks.mount.forEach(f => f(base, route));
 }
 
 /* ---------- events (delegated) ---------- */
@@ -448,4 +461,5 @@ window.addEventListener("hashchange", render);
 const onScroll = () => document.body.classList.toggle("scrolled", scrollY > 40);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
-render();
+/* All page scripts load at the end of the body, so they are ready by DOMContentLoaded. */
+document.addEventListener("DOMContentLoaded", render);

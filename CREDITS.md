@@ -1,3 +1,13 @@
+# Credits
+
+## Libraries and data
+
+| What | Used for | License | Source |
+|---|---|---|---|
+| Hanzi Writer 3.7.3 (`js/vendor/hanzi-writer.min.js`) | Stroke-order animation and tracing | MIT | [hanziwriter.org](https://hanziwriter.org) |
+| hanzi-writer-data 2.0.1, from Make Me a Hanzi (`data/strokes/`) | Stroke data for every character in the atlas | Arphic Public License (see `data/strokes/ARPHICPL.TXT`) | [github.com/chanind/hanzi-writer-data](https://github.com/chanind/hanzi-writer-data) |
+| Noto Sans Egyptian Hieroglyphs | Hieroglyphs on the passport stamps | SIL Open Font License 1.1 | [Google Fonts](https://fonts.google.com/noto/specimen/Noto+Sans+Egyptian+Hieroglyphs) |
+
 # Photo credits
 
 All photos are used under free licenses (Wikimedia Commons / Openverse).
