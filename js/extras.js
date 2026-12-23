@@ -258,6 +258,7 @@ const Palette = (() => {
     ["home", t("nav_home")], ["culture", t("cultTitle")], ["dictionary", t("dictTitle")], ["business", t("bizTitle")],
     ["civilizations", t("civTitle")], ["calendar", t("calTitle")], ["phrases", t("phTitle")], ["translator", t("trTitle")],
     ["learn", t("learnTitle")], ["review", t("flashcards")], ["passport", t("passport")],
+    ["name", t("nm_title")], ["silkroad", t("sr_title")], ["speak", t("sp_title")],
     ["play-defense", t("g_defense")], ["play-tones", t("g_tones")], ["play-memory", t("g_memory")], ["play-sprint", t("g_sprint")],
     ["about", t("aboutTitle")], ["faq", t("faqTitle")], ["credits", t("credTitle")]
   ];
